@@ -1,0 +1,28 @@
+/*
+ Theme Name:        PlanifEvent (Bootscore)
+ Theme URI:         https://planifevent.fr
+ Description:       Thème enfant Bootscore (Bootstrap 5) de PlanifEvent : gestion des bénévoles,
+                    des événements, de leurs éditions, des jours et des activités (secteurs).
+                    Remplace le thème enfant « wp-bootstrap-4-child ». Compatible PHP 8.3.
+ Author:            Frédéric MIRMAN
+ Author URI:        https://planifevent.fr
+ Template:          bootscore
+ Version:           2.0.0
+ Requires at least: 6.4
+ Requires PHP:      8.1
+ Tested up to:      6.7
+ License:           GNU General Public License v3 or later
+ License URI:       https://www.gnu.org/licenses/gpl.html
+ Text Domain:       planifevent
+*/
+
+/*
+ * ⚠️ Ce fichier ne sert qu'à déclarer le thème auprès de WordPress.
+ *
+ * Toute la mise en forme se fait dans assets/scss/ :
+ *   - _bootscore-variables.scss : couleurs, polices, arrondis (variables Bootstrap)
+ *   - _planifevent.scss         : styles propres à l'application
+ *
+ * Bootscore compile automatiquement assets/scss/main.scss vers assets/css/main.css
+ * à chaque modification (quand WP_DEBUG est actif ou après un changement de fichier).
+ */

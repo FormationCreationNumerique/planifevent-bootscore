@@ -1,0 +1,288 @@
+// ----------------------------------------
+// PlanifEvent - styles de l'application
+// [V2] remplace mon_style.css et les styles en dur dans les templates
+// -----------------------------------------------------------------------------
+// compilé dans :
+//   - assets/css/main.css  (site public, par Bootscore)
+//   - assets/css/admin.css (administration, voir assets/scss/admin.scss)
+//
+// sommaire
+//   1. Mise en page générale (en-tête, pied de page)
+//   2. Bandeau d'accueil (hero)
+//   3. Cartes, tableaux, listes
+//   4. Modales
+//   5. Formulaires et interrupteurs
+//   6. Utilitaires repris de l'ancien thème
+//   7. Impression
+// ----------------------------------------
+
+
+// -----------------------------------------------------------------------------
+// 1. Mise en page générale
+// -----------------------------------------------------------------------------
+body {
+    background-color: $light;
+}
+
+.pe-header {
+    .navbar-brand img {
+        height: 44px;
+        width: auto;
+    }
+    .nav-link {
+        font-weight: 600;
+        color: $pe-ink;
+        &:hover,
+        &.active { color: darken($pe-sun, 10%); }
+    }
+}
+
+.pe-footer-columns,
+.pe-footer-info {
+    background-color: $dark;
+    color: rgba($white, .75);
+    a { color: rgba($white, .85); }
+}
+.pe-footer-info { border-top: 1px solid rgba($white, .08); }
+
+// texte et badge d'accent (jaune du logo)
+.pe-text-accent {
+    color: $pe-sun;
+    background: linear-gradient(transparent 62%, rgba($pe-sun, .25) 62%);
+}
+.pe-badge-accent {
+    background-color: rgba($pe-sun, .18);
+    color: darken($pe-sun, 25%);
+    font-weight: 600;
+}
+
+
+// -----------------------------------------------------------------------------
+// 2. Bandeau d'accueil (template-parts/planifevent/front-page/cover.php)
+// -----------------------------------------------------------------------------
+.pe-hero {
+    background:
+        radial-gradient(circle at 85% 20%, rgba($pe-sun, .22), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba($pe-sky, .12), transparent 40%),
+        $white;
+    border-bottom: 1px solid $card-border-color;
+}
+
+.pe-hero-card { border-radius: $border-radius-xl; }
+
+// galerie d'images en parallaxe (src/Core/HeroGallery.php + assets/js/pe-hero-gallery.js)
+.pe-hero--gallery {
+    position: relative;
+    overflow: hidden;           // le calque déborde pour la parallaxe : on le coupe
+    background: $dark;
+    min-height: 26rem;
+    display: flex;
+    align-items: center;
+
+    > .container { z-index: 2; }
+}
+
+// calque plus haut que le bandeau : il peut glisser sans laisser de bande vide
+.pe-hero-bg {
+    position: absolute;
+    inset: -20% 0;
+    z-index: 0;
+    will-change: transform;
+}
+
+.pe-hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity .8s ease-in-out; // fondu court : une image toutes les 2 s
+
+    &.is-active { opacity: 1; }
+}
+
+// voile sombre pour garder le texte lisible quelle que soit la photo
+.pe-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba($dark, .55) 0%, rgba($dark, .25) 60%, rgba($dark, .1) 100%);
+}
+
+// texte du bandeau posé sur un panneau clair semi-transparent
+.pe-hero-panel {
+    background: rgba($white, .9);
+    border-radius: $border-radius-xl;
+    padding: 2rem;
+    box-shadow: $box-shadow-lg;
+
+    @supports (backdrop-filter: blur(6px)) {
+        background: rgba($white, .8);
+        backdrop-filter: blur(6px);
+    }
+}
+
+
+
+// Les 4 niveaux du métier : Événement -> Édition -> Jour -> Activité
+.pe-steps {
+    counter-reset: pe-step;
+    li {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: .85rem 0;
+        & + li { border-top: 1px dashed $card-border-color; }
+        > i {
+            flex: 0 0 2.75rem;
+            height: 2.75rem;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba($pe-sun, .18);
+            color: darken($pe-sun, 20%);
+        }
+        span { display: flex; flex-direction: column; }
+        small { color: $secondary; }
+    }
+}
+
+
+// -----------------------------------------------------------------------------
+// 3. Cartes, tableaux, listes
+// -----------------------------------------------------------------------------
+.card {
+    box-shadow: $box-shadow-sm;
+    > .card-header { font-weight: 600; }
+}
+
+.table {
+    > thead th {
+        font-size: .8rem;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        color: $secondary;
+        white-space: nowrap;
+    }
+}
+
+.list-group-item { padding: .35rem .75rem; }
+
+// onglets : onglet actif bien visible
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link {
+    border-color: $card-border-color $card-border-color $white;
+    border-top: 3px solid $pe-sun;
+    font-weight: 600;
+}
+
+
+// -----------------------------------------------------------------------------
+// 4. Modales (nombreuses dans l'application)
+// -----------------------------------------------------------------------------
+.modal-content {
+    border: 0;
+    border-radius: $border-radius-lg;
+    box-shadow: $box-shadow-lg;
+}
+.modal-header {
+    background-color: rgba($pe-ink, .03);
+    .modal-title { font-weight: 700; }
+}
+.modal .modal-body {
+    overflow-y: auto;
+    max-height: 70vh; // avant : 400px fixes, trop petit sur grand écran
+}
+@include media-breakpoint-up(lg) {
+    .modal-xl { --bs-modal-width: 900px; }
+}
+
+
+// -----------------------------------------------------------------------------
+// 5. Formulaires
+// -----------------------------------------------------------------------------
+.form-label,
+.col-form-label { font-weight: 600; }
+
+.form-switch .form-check-input { cursor: pointer; }
+
+.timeRangeSelect {
+    min-width: 150px;
+    margin-right: 10px;
+}
+
+// badge "Requis" à côté des champs obligatoires
+.badge.text-bg-warning { font-weight: 600; }
+
+
+// -----------------------------------------------------------------------------
+// 6. Utilitaires repris de l'ancien thème (noms conservés : utilisés dans le PHP/JS)
+// -----------------------------------------------------------------------------
+.hidden { display: none; }                       // masque un élément
+.hidetitle .entry-title { display: none; }       // masque le titre d'une page
+a[disabled] { pointer-events: none; opacity: .6; }
+.pointer,
+.fa-edit { cursor: pointer; }
+.poc2 { word-break: break-word; overflow-wrap: break-word; }
+
+.displayScroll {
+    max-height: 250px;
+    overflow-y: auto;
+}
+.displayScrollForListUser {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+// tableau avec en-tête fixe et corps défilant
+.table-scroll {
+    tbody {
+        display: block;
+        max-height: 600px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    thead tr,
+    tbody tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+    thead > tr > th { border: none; }
+}
+
+.bg-primary-transparent { background-color: rgba($white, .85); }
+
+.subtitle {
+    font-size: 1.35rem;
+    letter-spacing: .02em;
+    color: $pe-ink;
+    margin-bottom: .75rem;
+}
+
+.dayRace { color: $danger; } // ancien marquage "jour de course"
+
+#modalAddMissionContainer {
+    height: 300px;
+    overflow-y: auto;
+}
+
+#excel_data { min-width: 100%; min-height: 200px; }
+#excel_table { min-width: 100%; }
+#excel_table tr th { text-align: start; }
+
+img { max-width: 100%; height: auto; }
+
+
+// -----------------------------------------------------------------------------
+// 7. Impression (plannings, listes de bénévoles)
+// -----------------------------------------------------------------------------
+@media print {
+    .pe-header,
+    .bootscore-footer,
+    .top-button,
+    .btn,
+    #wpadminbar { display: none !important; }
+    body { background: $white; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+}

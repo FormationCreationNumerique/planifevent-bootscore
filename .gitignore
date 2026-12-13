@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------------
+# PlanifEvent — fichiers à ne JAMAIS publier sur GitHub
+# ---------------------------------------------------------------------------
+
+# Scripts SQL de test / migration (contiennent des données et des ids réels)
+docs/sql/
+*.sql
+*.sql.gz
+
+# Dépendances Composer (reconstruites avec « composer install »)
+# seulement le dossier de la racine : assets/vendor/ et assets/js/vendor/ sont des librairies du thème
+/vendor/
+
+# Modèles Excel avec des données réelles (noms et téléphones de bénévoles)
+resources/excel/Template-Liste-equipes*.xlsx
+# anciens modèles .xls, plus lus par le code (remplacés par les .xlsx)
+resources/excel/*.xls
+
+# Journaux et fichiers de diagnostic
+*.log
+pe-export-debug.log
+
+# Configuration locale et secrets
+.env
+.env.*
+wp-config.php
+.htaccess
+auth.json
+
+# Sauvegardes et archives
+*.bak
+*.old
+*.zip
+*.tar.gz
+
+# Fichiers système / éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Fichiers retirés du thème (jamais supprimés, voir CLAUDE.md)
+to_delete/
+
+# Notes de travail locales
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Tutoriels (vidéos et documents produits en local, volumineux)
+Tutoriels_DEMO_Festival_PlanifEvent/

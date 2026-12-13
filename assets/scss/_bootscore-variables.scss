@@ -1,0 +1,56 @@
+// ----------------------------------------
+// PlanifEvent - variables Bootstrap (charte graphique)
+// -----------------------------------------------------------------------------
+// ce fichier est lu AVANT Bootstrap : changer une valeur ici change tout le site
+// (boutons, liens, badges, formulaires...). Bootscore recompile automatiquement
+//
+// palette tirée du logo : jaune "soleil" des personnages + encre bleu nuit du texte
+// ----------------------------------------
+
+// --- Couleurs de marque -------------------------------------------------------
+$pe-ink:     #1d2b4f;   // bleu nuit (texte du logo) -> couleur principale
+$pe-sun:     #f5b301;   // jaune du logo -> couleur d'accent
+$pe-sky:     #3a86ff;   // bleu vif pour les informations
+$pe-leaf:    #2a9d8f;   // vert "validé"
+$pe-coral:   #e5484d;   // rouge "erreur / suppression"
+
+// --- Couleurs Bootstrap -------------------------------------------------------
+$primary:    $pe-ink;
+$secondary:  #6b7488;
+$success:    $pe-leaf;
+$info:       $pe-sky;
+$warning:    $pe-sun;
+$danger:     $pe-coral;
+$light:      #f5f6fa;
+$dark:       #141c33;
+
+// texte sombre sur les fonds jaunes (meilleur contraste que le blanc)
+$min-contrast-ratio: 3;
+
+// --- Typographie -------------------------------------------------------------
+// police système : rapide (aucun téléchargement) et lisible sur tous les appareils
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+$headings-font-weight:   700;
+$headings-color:         $pe-ink;
+$link-decoration:        none;
+$link-hover-decoration:  underline;
+
+// --- Formes ------------------------------------------------------------------
+$border-radius:     .5rem;
+$border-radius-sm:  .375rem;
+$border-radius-lg:  .75rem;
+$border-radius-xl:  1rem;
+$card-border-color: rgba($pe-ink, .08);
+$card-cap-bg:       rgba($pe-ink, .03);
+$box-shadow-sm:     0 .125rem .5rem rgba($pe-ink, .06);
+$box-shadow:        0 .5rem 1.25rem rgba($pe-ink, .08);
+$box-shadow-lg:     0 1rem 2.5rem rgba($pe-ink, .12);
+
+// --- Composants --------------------------------------------------------------
+$btn-font-weight:         600;
+$btn-padding-x:           1rem;
+$input-focus-border-color: lighten($pe-ink, 35%);
+$nav-tabs-link-active-color: $pe-ink;
+$modal-header-border-color:  rgba($pe-ink, .08);
+$enable-shadows:          false;
+$enable-negative-margins: true;
